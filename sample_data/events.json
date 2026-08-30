@@ -1,0 +1,36 @@
+[
+  {
+    "record_id": "ev_2001",
+    "customer_id": "c_110",
+    "event_type": "payment",
+    "event_time": "2026-08-26T09:10:00Z",
+    "amount": 23.75,
+    "currency": "CAD",
+    "country": "CA"
+  },
+  {
+    "record_id": "ev_2002",
+    "customer_id": "c_111",
+    "event_type": "profile_update",
+    "event_time": "2026-08-26T09:45:00Z",
+    "country": "CA"
+  },
+  {
+    "record_id": "ev_2003",
+    "customer_id": "c_112",
+    "event_type": "transfer",
+    "event_time": "2026-08-26T10:05:00Z",
+    "amount": "750.00",
+    "currency": "usd",
+    "country": "US"
+  },
+  {
+    "record_id": "ev_1001",
+    "customer_id": "c_100",
+    "event_type": "payment",
+    "event_time": "2026-08-25T13:40:00Z",
+    "amount": 84.25,
+    "currency": "CAD",
+    "country": "CA"
+  }
+]

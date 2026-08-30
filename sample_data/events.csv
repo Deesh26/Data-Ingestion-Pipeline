@@ -1,0 +1,7 @@
+record_id,customer_id,event_type,event_time,amount,currency,country
+ev_1001,c_100,payment,2026-08-25T13:40:00Z,84.25,CAD,CA
+ev_1002,c_101,deposit,2026-08-25T14:02:00Z,1200.00,cad,CA
+ev_1003,c_100,login,2026-08-25T14:30:00Z,,,CA
+ev_1004,c_102,transfer,2026-08-25T15:15:00Z,310.50,USD,US
+ev_1005,c_103,payment,not-a-date,45.10,CAD,CA
+ev_1006,c_104,withdrawal,2026-08-25T16:20:00Z,-20,CAD,CA
