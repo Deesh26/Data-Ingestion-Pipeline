@@ -1,0 +1,4 @@
+event_id,event_time,market,event_type,driver_id,amount,source,validation_reason
+evt-000015,not-a-timestamp,Calgary,driver_online,drv-00187,0.0,marketplace_api,invalid_event_time
+evt-000080,2026-07-01T17:20:00,Montreal,incentive_paid,,40.89,marketplace_api,missing_driver_id
+evt-000140,2026-07-02T00:20:00,Calgary,driver_online,drv-00237,-15.0,marketplace_api,negative_amount

@@ -1,11 +1,13 @@
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS pipeline_runs;
+
 CREATE TABLE events (
-    record_id TEXT PRIMARY KEY,
-    customer_id TEXT NOT NULL,
-    event_type TEXT NOT NULL,
+    event_id TEXT PRIMARY KEY,
     event_time TEXT NOT NULL,
+    market TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    driver_id TEXT NOT NULL,
     amount REAL,
-    currency TEXT,
-    country TEXT,
     source TEXT NOT NULL,
     ingested_at TEXT NOT NULL
 );

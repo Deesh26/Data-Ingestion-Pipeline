@@ -1,34 +1,38 @@
-from ingestion_pipeline.validation import validate_record
+import sys
+from pathlib import Path
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from run_pipeline import validate
 
 
-def base_record() -> dict:
-    return {
-        "record_id": "ev_1",
-        "customer_id": "c_1",
-        "event_type": "payment",
-        "event_time": "2026-08-26T10:00:00Z",
-        "amount": "12.50",
-        "currency": "CAD",
+def row(**overrides):
+    base = {
+        "event_id": "evt-1",
+        "event_time": "2026-07-01T10:00:00",
+        "market": "Toronto",
+        "event_type": "ride_completed",
+        "driver_id": "drv-1",
+        "amount": 12.0,
+        "source": "marketplace_api",
     }
+    base.update(overrides)
+    return pd.Series(base)
 
 
-def test_valid_record_has_no_errors():
-    assert validate_record(base_record()) == []
+def test_valid_row():
+    assert validate(row())[0] is True
 
 
-def test_negative_amount_is_rejected():
-    record = base_record()
-    record["amount"] = "-2.00"
-    assert "amount must be non-negative" in validate_record(record)
+def test_invalid_timestamp():
+    ok, reason = validate(row(event_time="bad"))
+    assert not ok
+    assert reason == "invalid_event_time"
 
 
-def test_invalid_timestamp_is_rejected():
-    record = base_record()
-    record["event_time"] = "yesterday"
-    assert "invalid event_time" in validate_record(record)
-
-
-def test_missing_id_is_rejected():
-    record = base_record()
-    record["record_id"] = ""
-    assert "missing record_id" in validate_record(record)
+def test_negative_amount():
+    ok, reason = validate(row(amount=-1))
+    assert not ok
+    assert reason == "negative_amount"

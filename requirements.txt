@@ -1,2 +1,2 @@
-requests>=2.31,<3
-pytest>=8,<9
+pandas>=2.0
+pytest>=7.0

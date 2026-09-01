@@ -1,128 +1,41 @@
-# Data Ingestion Pipeline
+# Analytics Data Quality Pipeline
 
-A small Python project for practicing data ingestion patterns I wanted to get more comfortable with: bringing in data from more than one source, checking data quality, handling duplicates, and keeping enough run information to debug the pipeline later.
+A Python/SQL project focused on trustworthy analytics ingestion, automated quality controls, and reconciliation reporting.
 
-The pipeline accepts CSV, JSON, or a REST endpoint, validates each record, normalizes the fields, and loads valid rows into SQLite. Invalid rows are written to a quarantine file instead of being silently dropped.
+The data is synthetic. The pipeline ingests marketplace-style event data, validates required business fields, prevents duplicate inserts, quarantines invalid records, and produces a SQL-based data quality report for downstream analysts.
 
-## What it does
+## Business questions
 
-- Reads CSV and JSON files, with optional REST API ingestion
-- Validates required fields, timestamps, currency codes, and amounts
-- Normalizes fields before loading
-- Uses a primary key to make repeat runs idempotent
-- Stores data in SQLite using SQL
-- Quarantines bad records with the validation reason
-- Writes JSON logs and stores per-run metrics in a `pipeline_runs` table
-- Includes pytest coverage for validation, quarantine handling, and duplicate records
+- Can this source be trusted for recurring business reporting?
+- How many rows were loaded, rejected, or deduplicated?
+- Which validation rules fail most often?
+- Are duplicate or malformed records increasing?
+- Do loaded rows contain the fields needed for analysis?
 
-## Project layout
+## Stack
 
-```text
-.
-├── sample_data/
-│   ├── events.csv
-│   └── events.json
-├── scripts/
-│   └── generate_sample_data.py
-├── sql/
-│   └── schema.sql
-├── src/ingestion_pipeline/
-│   ├── cli.py
-│   ├── config.py
-│   ├── database.py
-│   ├── logging_utils.py
-│   ├── pipeline.py
-│   ├── sources.py
-│   ├── transform.py
-│   └── validation.py
-└── tests/
-```
+- Python
+- SQL / SQLite
+- pandas
+- pytest
+- validation and quarantine patterns
+- automated reconciliation reporting
 
-## Setup
-
-```bash
-python -m venv .venv
-```
-
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
+## Run
 
 ```bash
 pip install -r requirements.txt
-```
-
-Because the package is under `src/`, set `PYTHONPATH` before running the examples.
-
-Windows PowerShell:
-
-```powershell
-$env:PYTHONPATH="src"
-```
-
-Linux/macOS:
-
-```bash
-export PYTHONPATH=src
-```
-
-## Run the sample pipeline
-
-Load the CSV data:
-
-```bash
-python -m ingestion_pipeline.cli run --type csv --source sample_data/events.csv --name local_csv
-```
-
-Then load the JSON data:
-
-```bash
-python -m ingestion_pipeline.cli run --type json --source sample_data/events.json --name local_json
-```
-
-The JSON sample intentionally contains one record already present in the CSV sample. The second run should count it as a duplicate instead of inserting it twice.
-
-Check the database/run statistics:
-
-```bash
-python -m ingestion_pipeline.cli stats
-```
-
-Generated files are written under `output/`:
-
-- `ingestion.db` - SQLite database
-- `pipeline.log` - structured JSON log lines
-- `quarantine.jsonl` - rejected rows and validation errors
-
-## Example validation behavior
-
-The sample CSV also contains an invalid timestamp and a negative amount. Those rows are not loaded into the database. They are kept in `quarantine.jsonl` with the reason they failed validation.
-
-## Generate a larger local file
-
-```bash
-python scripts/generate_sample_data.py
-python -m ingestion_pipeline.cli run --type csv --source sample_data/generated_events.csv --name generated_csv
-```
-
-The generator creates 500 deterministic sample records by default.
-
-## Run tests
-
-```bash
+python src/generate_events.py
+python src/run_pipeline.py
+python src/quality_report.py
 pytest -q
 ```
 
-## Why I built it
+Outputs:
+- `output/analytics.db`
+- `output/quarantine.csv`
+- `output/data_quality_summary.csv`
 
-Most of my earlier projects were embedded/software systems, where I was already collecting timing, CPU, memory, and application logs in Python. I built this project to take the same ideas further into a more typical ingestion workflow: source adapters, data-quality checks, idempotent loading, SQL persistence, quarantine handling, and simple observability.
+## Why this project
+
+Operational and financial analytics depend on reliable source data. This project demonstrates process design that removes avoidable human error through validation, idempotent loading, quarantine handling, SQL checks, and repeatable reconciliation.
